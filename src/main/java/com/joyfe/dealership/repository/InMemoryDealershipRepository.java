@@ -1,0 +1,58 @@
+package com.joyfe.dealership.repository;
+
+import com.joyfe.dealership.model.Dealership;
+import org.springframework.stereotype.Repository;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@Repository
+public class InMemoryDealershipRepository implements DealershipRepository {
+
+    private final Map<Long, Dealership> dealerships = new ConcurrentHashMap<>();
+    private final AtomicLong sequence = new AtomicLong();
+
+    @Override
+    public Long nextId() {
+        return sequence.incrementAndGet();
+    }
+
+    @Override
+    public Dealership save(Dealership dealership) {
+        dealerships.put(dealership.id(), dealership);
+        return dealership;
+    }
+
+    @Override
+    public Optional<Dealership> findById(Long id) {
+        return Optional.ofNullable(dealerships.get(id));
+    }
+
+    @Override
+    public Optional<Dealership> findByName(String name) {
+        return dealerships.values().stream()
+                .filter(dealership -> dealership.name().equalsIgnoreCase(name))
+                .findFirst();
+    }
+
+    @Override
+    public List<Dealership> findAll() {
+        return dealerships.values().stream()
+                .sorted(Comparator.comparing(Dealership::id))
+                .toList();
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return dealerships.remove(id) != null;
+    }
+
+    @Override
+    public int count() {
+        return dealerships.size();
+    }
+}
