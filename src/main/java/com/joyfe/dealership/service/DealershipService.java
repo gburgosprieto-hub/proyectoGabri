@@ -1,5 +1,7 @@
 package com.joyfe.dealership.service;
 
+import com.joyfe.dealership.dto.DealershipStatusChange;
+import com.joyfe.dealership.exception.InvalidDealershipStatusException;
 import com.joyfe.dealership.dto.DealershipRequest;
 import com.joyfe.dealership.dto.DealershipResponse;
 import com.joyfe.dealership.dto.CarResponse;
@@ -62,6 +64,25 @@ public class DealershipService {
                 .ifPresent(existing -> { throw new DealershipAlreadyExistsException(request.name()); });
         Dealership dealership = dealershipMapper.toEntity(id, request);
         return dealershipMapper.toResponse(dealershipRepository.save(dealership));
+    }
+
+    public DealershipResponse changeStatus(Long id, DealershipStatusChange change) {
+        Dealership dealership = getDealership(id);
+
+        if (change.active() == null) {
+            throw new InvalidDealershipStatusException();
+        }
+
+        Dealership updated = new Dealership(
+                dealership.id(),
+                dealership.name(),
+                dealership.city(),
+                dealership.foundedYear(),
+                dealership.type(),
+                change.active()
+        );
+
+        return dealershipMapper.toResponse(dealershipRepository.save(updated));
     }
 
     public void delete(Long id) {

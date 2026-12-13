@@ -1,5 +1,7 @@
 package com.joyfe.dealership.controller;
 
+import com.joyfe.dealership.dto.DealershipStatusChange;
+import org.springframework.web.bind.annotation.PatchMapping;
 import com.joyfe.dealership.dto.CarResponse;
 import com.joyfe.dealership.dto.DealershipRequest;
 import com.joyfe.dealership.dto.DealershipResponse;
@@ -58,6 +60,13 @@ public class DealershipController {
     @PutMapping("/{id}")
     public DealershipResponse replace(@PathVariable Long id, @RequestBody DealershipRequest request) {
         return dealershipService.replace(id, request);
+    }
+
+    @PatchMapping("/{id}")
+    public DealershipResponse changeStatus(
+            @PathVariable Long id,
+            @RequestBody DealershipStatusChange change) {
+        return dealershipService.changeStatus(id, change);
     }
 
     @DeleteMapping("/{id}")
