@@ -49,6 +49,20 @@ public class CarService {
         return carMapper.toResponse(carRepository.save(car), dealership.name());
     }
 
+    public CarResponse replace(Long id, CarRequest request) {
+        getCar(id);
+
+        Dealership dealership = getDealership(request.dealershipId());
+
+        if (request.price() <= 0) {
+            throw new InvalidCarPriceException(request.price());
+        }
+
+        Car car = carMapper.toEntity(id, request);
+
+        return carMapper.toResponse(carRepository.save(car), dealership.name());
+    }
+
     public void delete(Long id) {
         getCar(id);
         carRepository.deleteById(id);

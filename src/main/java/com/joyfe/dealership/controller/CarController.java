@@ -1,5 +1,6 @@
 package com.joyfe.dealership.controller;
 
+import org.springframework.web.bind.annotation.PutMapping;
 import com.joyfe.dealership.dto.CarRequest;
 import com.joyfe.dealership.dto.CarResponse;
 import com.joyfe.dealership.model.FuelType;
@@ -49,6 +50,11 @@ public class CarController {
                 .toUri();
         return ResponseEntity.created(location).body(created);
     }
+
+    @PutMapping("/{id}")
+    public CarResponse replace(@PathVariable Long id, @RequestBody CarRequest request) {
+        return carService.replace(id, request);
+    }   
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
