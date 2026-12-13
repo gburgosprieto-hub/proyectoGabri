@@ -1,27 +1,33 @@
+
 package com.joyfe.dealership;
 
-import com.joyfe.dealership.model.Book;
-import com.joyfe.dealership.model.Genre;
-import com.joyfe.dealership.model.Member;
-import com.joyfe.dealership.model.MembershipType;
-import com.joyfe.dealership.repository.BookRepository;
-import com.joyfe.dealership.repository.MemberRepository;
+import com.joyfe.dealership.model.Car;
+import com.joyfe.dealership.model.Dealership;
+import com.joyfe.dealership.model.DealershipType;
+import com.joyfe.dealership.model.FuelType;
+import com.joyfe.dealership.repository.CarRepository;
+import com.joyfe.dealership.repository.DealershipRepository;
 
-// Datos de prueba: los mismos libros y socios que en el módulo 04.
-// Los id de los socios los da el repositorio (M001, M002, M003), como hará la BD.
 public final class SampleData {
 
     private SampleData() {
     }
 
-    public static void load(BookRepository books, MemberRepository members) {
-        books.save(new Book("9788437604947", "Cien años de soledad", "Gabriel García Márquez", Genre.NOVEL, 2));
-        books.save(new Book("9788424116378", "Don Quijote de la Mancha", "Miguel de Cervantes", Genre.NOVEL, 3));
-        books.save(new Book("9788437602578", "Veinte poemas de amor", "Pablo Neruda", Genre.POETRY, 1));
-        books.save(new Book("9788420671963", "El mundo de Sofía", "Jostein Gaarder", Genre.ESSAY, 0));
-        books.save(new Book("9788467031744", "Sapiens", "Yuval Noah Harari", Genre.ESSAY, 4));
-        members.save(new Member(members.nextId(), "Ana López", "ana@example.com", MembershipType.STUDENT));
-        members.save(new Member(members.nextId(), "Luis Pérez", "luis@example.com", MembershipType.TEACHER));
-        members.save(new Member(members.nextId(), "Eva Ruiz", "eva@example.com", MembershipType.VISITOR));
+    public static void load(DealershipRepository dealerships, CarRepository cars) {
+
+        dealerships.save(new Dealership(dealerships.nextId(), "Ferrari Madrid", "Madrid", 1995, DealershipType.OFFICIAL, true));
+        dealerships.save(new Dealership(dealerships.nextId(), "Porsche Barcelona", "Barcelona", 2001, DealershipType.OFFICIAL, true));
+        dealerships.save(new Dealership(dealerships.nextId(), "Luxury Motors", "Valencia", 2010, DealershipType.MULTIBRAND, true));
+        dealerships.save(new Dealership(dealerships.nextId(), "Classic Cars", "Sevilla", 2005, DealershipType.USED, true));
+        dealerships.save(new Dealership(dealerships.nextId(), "Motor Sport", "Malaga", 2020, DealershipType.MULTIBRAND, false));
+
+        cars.save(new Car(cars.nextId(), 1L, "Ferrari", "488 GTB", 220000, FuelType.PETROL));
+        cars.save(new Car(cars.nextId(), 1L, "Ferrari", "SF90 Stradale", 450000, FuelType.HYBRID));
+        cars.save(new Car(cars.nextId(), 2L, "Porsche", "911 GT3 RS", 250000, FuelType.PETROL));
+        cars.save(new Car(cars.nextId(), 2L, "Porsche", "Taycan", 110000, FuelType.ELECTRIC));
+        cars.save(new Car(cars.nextId(), 3L, "Lamborghini", "Huracan", 210000, FuelType.PETROL));
+        cars.save(new Car(cars.nextId(), 3L, "Audi", "RS6", 130000, FuelType.PETROL));
+        cars.save(new Car(cars.nextId(), 4L, "BMW", "320d", 25000, FuelType.DIESEL));
+        cars.save(new Car(cars.nextId(), 4L, "Mercedes", "C220", 28000, FuelType.DIESEL));
     }
 }
