@@ -9,11 +9,14 @@ Autor: Gonzalo Burgos Prieto
 El proyecto consiste en una API REST hecha con Spring Boot para gestionar concesionarios y coches
 El recurso principal es el concesionario (Dealership) y el recurso secundario es el coche (Car). Cada coche pertenece a un concesionario mediante su "dealershipId"
 
+Los datos se guardan en memoria, sin utilizar una base de datos.
+
 
 ## Como arrancarla
 
 Es necesario tener Java 25 instalado
 En Windows se arranca con ".\mvnw.cmd spring-boot:run"
+En Linux o Mac se arranca con "./mvnw spring-boot:run"
 La API se ejecuta en http://localhost:8080
 Al arrancar la aplicacion se cargan automaticamente 5 concesionarios y 8 coches de ejemplo. Al reiniciar la aplicacion los datos vuelven a su estado inicial
 
@@ -35,6 +38,9 @@ Al arrancar la aplicacion se cargan automaticamente 5 concesionarios y 8 coches 
 | PATCH | /api/v1/dealerships/{id} | Activar o desactivar un concesionario | 200, 400, 404 |
 | PUT | /api/v1/cars/{id} | Modificar un coche | 200, 400, 404 |
 | GET | /api/v1/dealerships/{id}/stats | Mostrar las estadisticas de un concesionario | 200, 404 |
+| GET | /api/v1/cars?fuelType=PETROL | Filtrar coches por combustible | 200 |
+| GET | /api/v1/cars?dealershipId=1 | Filtrar coches por concesionario | 200 |
+| GET | /api/v1/cars?fuelType=PETROL&dealershipId=1 | Filtrar coches por combustible y concesionario | 200 |
 
 Los filtros fuelType y dealershipId son opcionales y se pueden utilizar por separado o juntos.
 
@@ -54,7 +60,7 @@ Las peticiones POST devuelven el codigo 201 y la cabecera Location con la ruta d
 - 409 cuando se intenta eliminar un concesionario que todavia tenga coches
 - 404 cuando se intenta consultar, modificar o eliminar un algo que no existe
 - 404 cuando se intenta crear o modificar un coche si el concesionario al que pertenece no existe
-- 400 cuando el precio de un coche es menor que cero
+- 400 cuando el precio de un coche es menor o igual que cero
 - 400 si al intentar cambiar el estado de un concesionario mediante PATCH no se indica el campo active
 
 
@@ -62,10 +68,10 @@ Las peticiones POST devuelven el codigo 201 y la cabecera Location con la ruta d
 
 He realizado las cuatro ampliaciones opcionales
 
-    - PATCH para activar o desactivar un concesionario sin modificar el resto de sus datos.
-    - PUT para modificar los datos de un coche.
-    - Dos filtros opcionales combinados, por tipo de combustible y por concesionario.
-    - Endpoint de estadisticas utilizando Streams para contar el total de coches de un concesionario y cuantos tiene de cada tipo de combustible.
+- PATCH para activar o desactivar un concesionario sin modificar el resto de sus datos.
+- PUT para modificar los datos de un coche.
+- Dos filtros opcionales combinados, por tipo de combustible y por concesionario.
+- Endpoint de estadisticas utilizando Streams para contar el total de coches de un concesionario y cuantos tiene de cada tipo de combustible.
 
 
 ## Bruno
