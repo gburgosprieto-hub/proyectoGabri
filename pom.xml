@@ -12,7 +12,7 @@
     <artifactId>dealership-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>dealership-api</name>
-    <description>API de la biblioteca</description>
+    <description>API de concesionarios y coches</description>
     <url/>
     <licenses>
         <license/>

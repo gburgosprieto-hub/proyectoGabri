@@ -1,15 +1,13 @@
+
 package com.joyfe.dealership;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 @SpringBootApplication
-@ConfigurationPropertiesScan
-public class LibraryApiApplication {
+public class DealershipApiApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(LibraryApiApplication.class, args);
+        SpringApplication.run(DealershipApiApplication.class, args);
     }
-
 }

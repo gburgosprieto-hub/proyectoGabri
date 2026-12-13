@@ -5,4 +5,4 @@ logging:
   level:
     com.joyfe.dealership: debug
   file:
-    name: logs/library-api.log
+    name: logs/dealership-api.log
