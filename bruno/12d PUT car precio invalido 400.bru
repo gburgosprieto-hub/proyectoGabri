@@ -1,0 +1,27 @@
+meta {
+  name: 12d PUT car precio invalido 400
+  type: http
+  seq: 30
+}
+
+put {
+  url: http://localhost:8080/api/v1/cars/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "dealershipId": 1,
+      "brand": "Ferrari",
+      "model": "488 GTB",
+      "price": -500,
+      "fuelType": "PETROL"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

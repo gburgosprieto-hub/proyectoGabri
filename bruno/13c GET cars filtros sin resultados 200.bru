@@ -1,0 +1,21 @@
+meta {
+  name: 13c GET cars filtros sin resultados 200
+  type: http
+  seq: 33
+}
+
+get {
+  url: http://localhost:8080/api/v1/cars?fuelType=ELECTRIC&dealershipId=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  fuelType: ELECTRIC
+  dealershipId: 1
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

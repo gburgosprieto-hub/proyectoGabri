@@ -1,0 +1,16 @@
+meta {
+  name: 14 GET dealership stats 200
+  type: http
+  seq: 34
+}
+
+get {
+  url: http://localhost:8080/api/v1/dealerships/1/stats
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
