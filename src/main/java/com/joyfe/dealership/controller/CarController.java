@@ -32,8 +32,10 @@ public class CarController {
     }
 
     @GetMapping
-    public List<CarResponse> findAll(@RequestParam(required = false) FuelType fuelType) {
-        return carService.findAll(fuelType);
+    public List<CarResponse> findAll(
+            @RequestParam(required = false) FuelType fuelType,
+            @RequestParam(required = false) Long dealershipId) {
+        return carService.findAll(fuelType, dealershipId);
     }
 
     @GetMapping("/{id}")

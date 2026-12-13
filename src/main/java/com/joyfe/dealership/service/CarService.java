@@ -29,11 +29,12 @@ public class CarService {
         this.carMapper = carMapper;
     }
 
-    public List<CarResponse> findAll(FuelType fuelType) {
-        return carRepository.findAll().stream()
-                .filter(car -> fuelType == null || car.fuelType() == fuelType)
-                .map(this::toResponse)
-                .toList();
+    public List<CarResponse> findAll(FuelType fuelType, Long dealershipId) {
+    return carRepository.findAll().stream()
+            .filter(car -> fuelType == null || car.fuelType() == fuelType)
+            .filter(car -> dealershipId == null || car.dealershipId().equals(dealershipId))
+            .map(this::toResponse)
+            .toList();
     }
 
     public CarResponse findById(Long id) {
