@@ -1,5 +1,8 @@
 package com.joyfe.dealership.service;
 
+import com.joyfe.dealership.dto.DealershipStatsResponse;
+import com.joyfe.dealership.model.Car;
+import com.joyfe.dealership.model.FuelType;
 import com.joyfe.dealership.dto.DealershipStatusChange;
 import com.joyfe.dealership.exception.InvalidDealershipStatusException;
 import com.joyfe.dealership.dto.DealershipRequest;
@@ -83,6 +86,40 @@ public class DealershipService {
         );
 
         return dealershipMapper.toResponse(dealershipRepository.save(updated));
+    }
+
+    public DealershipStatsResponse stats(Long id) {
+        Dealership dealership = getDealership(id);
+
+        List<Car> cars = carRepository.findByDealershipId(id);
+
+        long totalCars = cars.stream().count();
+
+        long petrolCars = cars.stream()
+                .filter(car -> car.fuelType() == FuelType.PETROL)
+                .count();
+
+        long dieselCars = cars.stream()
+                .filter(car -> car.fuelType() == FuelType.DIESEL)
+                .count();
+
+        long hybridCars = cars.stream()
+                .filter(car -> car.fuelType() == FuelType.HYBRID)
+                .count();
+
+        long electricCars = cars.stream()
+                .filter(car -> car.fuelType() == FuelType.ELECTRIC)
+                .count();
+
+        return new DealershipStatsResponse(
+                dealership.id(),
+                dealership.name(),
+                totalCars,
+                petrolCars,
+                dieselCars,
+                hybridCars,
+                electricCars
+        );
     }
 
     public void delete(Long id) {

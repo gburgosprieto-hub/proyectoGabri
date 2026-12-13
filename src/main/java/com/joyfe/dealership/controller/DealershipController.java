@@ -1,5 +1,6 @@
 package com.joyfe.dealership.controller;
 
+import com.joyfe.dealership.dto.DealershipStatsResponse;
 import com.joyfe.dealership.dto.DealershipStatusChange;
 import org.springframework.web.bind.annotation.PatchMapping;
 import com.joyfe.dealership.dto.CarResponse;
@@ -45,6 +46,11 @@ public class DealershipController {
     @GetMapping("/{id}/cars")
     public List<CarResponse> cars(@PathVariable Long id) {
         return dealershipService.carsOf(id);
+    }
+
+    @GetMapping("/{id}/stats")
+    public DealershipStatsResponse stats(@PathVariable Long id) {
+        return dealershipService.stats(id);
     }
 
     @PostMapping
