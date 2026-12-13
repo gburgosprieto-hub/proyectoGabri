@@ -1,0 +1,25 @@
+meta {
+  name: 04c PUT dealership repetido 409
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/v1/dealerships/6
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Ferrari Madrid",
+    "city": "Madrid",
+    "foundedYear": 2022,
+    "type": "MULTIBRAND",
+    "active": true
+  }
+}
